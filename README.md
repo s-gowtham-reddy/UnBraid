@@ -93,6 +93,13 @@ While you are in the mixer:
 
 ---
 
+## Putting UnBraid Online
+
+- **Website preview on Vercel (free):** Import this repo with Root Directory set to `frontend`, Application Preset set to `Vite`, Build Command `npm run build`, and Output Directory `dist`. Anyone opening the link gets the full interactive demo studio immediately.
+- **Full song separation online:** Song separation needs a computer with enough memory and time to finish each track, so run the included `Dockerfile` (`docker compose up --build`) on a server with at least 4–8 GB of memory — such as Oracle Cloud's free tier or a small cloud server. Then set your server's address as `VITE_API_URL` in Vercel (and add your Vercel website address to `UNBRAID_ALLOWED_ORIGINS` and your server address to `UNBRAID_ALLOWED_HOSTS`) so the website connects straight to it.
+
+---
+
 ## Credits
 
 UnBraid is built with free, open-source tools including Demucs, PyTorch, FFmpeg, FastAPI, and React. See `THIRD_PARTY_LICENSES.txt` for details.

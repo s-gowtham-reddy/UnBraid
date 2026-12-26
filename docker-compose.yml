@@ -1,0 +1,18 @@
+services:
+  unbraid:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Keep localhost,127.0.0.1 (for the healthcheck) and append your public backend hostname.
+      UNBRAID_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      UNBRAID_ALLOWED_ORIGINS: ""
+      # Optional: limit uploads per IP per hour on a shared server (0 = no limit).
+      UNBRAID_RATE_PER_HOUR: "0"
+    volumes:
+      # Keeps the downloaded Demucs model (~80 MB each) across restarts.
+      - hf-cache:/data/hf
+    restart: unless-stopped
+
+volumes:
+  hf-cache:

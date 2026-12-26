@@ -1,5 +1,8 @@
 import type { Format, Health, JobInfo, Mode, StemName } from "./types";
 
+const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+const apiUrl = (path: string) => `${API_BASE}${path}`;
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -32,7 +35,7 @@ async function call(path: string, init?: RequestInit): Promise<Response> {
 
 export async function findServer(): Promise<Health | null> {
   try {
-    const response = await fetch("api/health", { signal: AbortSignal.timeout(4000) });
+    const response = await fetch(apiUrl("/api/health"), { signal: AbortSignal.timeout(4000) });
     const body = await response.json();
     return response.ok && body?.ok === true && body.limits ? (body as Health) : null;
   } catch {
@@ -51,7 +54,7 @@ export function createJob(
     const form = new FormData();
     form.append("file", file);
     form.append("mode", mode);
-    request.open("POST", "api/jobs");
+    request.open("POST", apiUrl("/api/jobs"));
     request.upload.onprogress = (event) => {
       if (event.lengthComputable) onSent(event.loaded / event.total);
     };
@@ -66,7 +69,7 @@ export function createJob(
   });
 }
 
-const jobPath = (id: string) => `api/jobs/${encodeURIComponent(id)}`;
+const jobPath = (id: string) => apiUrl(`/api/jobs/${encodeURIComponent(id)}`);
 
 export const getJob = async (id: string): Promise<JobInfo> => (await call(jobPath(id))).json();
 

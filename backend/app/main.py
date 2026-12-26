@@ -252,3 +252,6 @@ def create_app(settings: Settings | None = None, separator: Separator | None = N
         return FileResponse(page, headers={"Content-Security-Policy": CONTENT_POLICY, "Cache-Control": "no-cache"})
 
     return app
+
+
+app = create_app()
