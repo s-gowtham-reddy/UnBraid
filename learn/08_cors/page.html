@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CORS</title>
+  </head>
+  <body>
+    <h1>A call to another port</h1>
+    <p id="result">Waiting…</p>
+    <script>
+      fetch("http://localhost:8020/hello")
+        .then((response) => response.json())
+        .then((body) => (document.getElementById("result").textContent = body.message))
+        .catch(() => (document.getElementById("result").textContent = "Blocked. Check allow_origins in server.py."));
+    </script>
+  </body>
+</html>
