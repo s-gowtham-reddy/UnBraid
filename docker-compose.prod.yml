@@ -1,0 +1,34 @@
+services:
+  unbraid:
+    build: .
+    expose:
+      - "8000"
+    environment:
+      UNBRAID_ALLOWED_HOSTS: "localhost,127.0.0.1,${BACKEND_DOMAIN}"
+      UNBRAID_ALLOWED_ORIGINS: "${UNBRAID_ALLOWED_ORIGINS:-https://unbraid-ecru.vercel.app}"
+      UNBRAID_RATE_PER_HOUR: "${UNBRAID_RATE_PER_HOUR:-6}"
+      UNBRAID_MAX_QUEUE: "${UNBRAID_MAX_QUEUE:-4}"
+    volumes:
+      - hf-cache:/data/hf
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      BACKEND_DOMAIN: "${BACKEND_DOMAIN}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      unbraid:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
+  caddy-data:
+  caddy-config:

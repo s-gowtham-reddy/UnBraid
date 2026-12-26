@@ -1,0 +1,7 @@
+{$BACKEND_DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 64MB
+	}
+	reverse_proxy unbraid:8000
+}
